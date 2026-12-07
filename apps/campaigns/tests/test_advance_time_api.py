@@ -2,6 +2,7 @@ from decimal import Decimal
 
 import pytest
 from django.urls import reverse
+from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
 
 from apps.campaigns.models import (
@@ -21,13 +22,22 @@ pytestmark = pytest.mark.django_db
 def api_client():
     return APIClient()
 
-
 @pytest.fixture
-def campaign():
-    return Campaign.objects.create(
-        scenario_slug="act-0-the-broken-road",
+def user():
+    user_model = get_user_model()
+
+    return user_model.objects.create_user(
+        username="test_player",
+        password="test-password-123",
     )
 
+
+@pytest.fixture
+def campaign(user):
+    return Campaign.objects.create(
+        user=user,
+        scenario_slug="act-0-the-broken-road",
+    )
 
 @pytest.fixture
 def caravan(campaign):

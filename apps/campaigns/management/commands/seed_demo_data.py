@@ -125,7 +125,7 @@ class Command(BaseCommand):
             stockpile=caravan_stockpile,
             resource=resource_templates["preserved-rations"],
             defaults={
-                "quantity": 60,
+                "quantity": 40,
             },
         )
 
@@ -133,7 +133,7 @@ class Command(BaseCommand):
             stockpile=caravan_stockpile,
             resource=resource_templates["drinking-water"],
             defaults={
-                "quantity": 60,
+                "quantity": 40,
             },
         )
 
