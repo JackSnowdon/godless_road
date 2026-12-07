@@ -10,10 +10,10 @@ class Campaign(models.Model):
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="campaigns",
         null=True,
         blank=True,
-        on_delete=models.SET_NULL,
-        related_name="campaigns",
     )
 
     scenario_slug = models.SlugField()

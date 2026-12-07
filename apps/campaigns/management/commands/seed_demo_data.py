@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from django.contrib.auth import get_user_model
 
 from apps.campaigns.models import (
     Campaign,
@@ -59,10 +60,36 @@ class Command(BaseCommand):
 
         return templates
 
+    def _get_or_create_demo_user(self):
+        user_model = get_user_model()
+
+        user, created = user_model.objects.get_or_create(
+            username="demo_player",
+            defaults={
+                "email": "demo_player@example.com",
+            },
+        )
+
+        if created:
+            user.set_password("demo-password-123")
+            user.save()
+
+            self.stdout.write(
+                f"Demo user created: {user.username} (id={user.pk})"
+            )
+        else:
+            self.stdout.write(
+                f"Demo user ready: {user.username} (id={user.pk})"
+            )
+
+        return user
+
     def _create_demo_campaign(self, resource_templates):
+        demo_user = self._get_or_create_demo_user()
         campaign, _created = Campaign.objects.update_or_create(
             scenario_slug="act-0-the-broken-road",
             defaults={
+                "user": demo_user,
                 "current_day": 1,
                 "current_block": 1,
                 "status": Campaign.Status.ACTIVE,
