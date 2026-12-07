@@ -20,7 +20,6 @@ class InsufficientSuppliesError(Exception):
 
 # Service Classes
 
-
 class ResourceService:
     def __init__(self, stockpile: Stockpile):
         self.stockpile = stockpile
