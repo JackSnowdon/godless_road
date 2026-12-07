@@ -12,8 +12,6 @@ class Campaign(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="campaigns",
-        null=True,
-        blank=True,
     )
 
     scenario_slug = models.SlugField()
