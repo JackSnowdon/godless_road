@@ -1,5 +1,6 @@
 from django.shortcuts import get_object_or_404
 from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -13,8 +14,14 @@ from apps.campaigns.services import (
 
 
 class CampaignStateView(APIView):
+    permission_classes = [IsAuthenticated]
+
     def get(self, request: Request, pk: int) -> Response:
-        campaign = get_object_or_404(Campaign, pk=pk)
+        campaign = get_object_or_404(
+            Campaign,
+            pk=pk,
+            user=request.user,
+        )
 
         serializer = CampaignStateSerializer(campaign)
 
@@ -25,8 +32,14 @@ class CampaignStateView(APIView):
 
 
 class CampaignAdvanceTimeView(APIView):
+    permission_classes = [IsAuthenticated]
+
     def post(self, request: Request, pk: int) -> Response:
-        campaign = get_object_or_404(Campaign, pk=pk)
+        campaign = get_object_or_404(
+            Campaign,
+            pk=pk,
+            user=request.user,
+        )
 
         time_service = TimeService(campaign)
 

@@ -73,6 +73,8 @@ def test_advance_time_endpoint_advances_one_block(
     caravan_service.add_resource(food, Decimal("40.00"))
     caravan_service.add_resource(water, Decimal("40.00"))
 
+    api_client.force_authenticate(user=campaign.user)
+
     url = reverse(
         "campaign-advance-time",
         kwargs={"pk": campaign.pk},
@@ -117,6 +119,8 @@ def test_advance_time_endpoint_consumes_supplies_at_day_boundary(
     campaign.current_block = 6
     campaign.save()
 
+    api_client.force_authenticate(user=campaign.user)
+
     url = reverse(
         "campaign-advance-time",
         kwargs={"pk": campaign.pk},
@@ -156,6 +160,8 @@ def test_advance_time_endpoint_rejects_insufficient_supplies(
 
     campaign.current_block = 6
     campaign.save()
+
+    api_client.force_authenticate(user=campaign.user)
 
     url = reverse(
         "campaign-advance-time",
