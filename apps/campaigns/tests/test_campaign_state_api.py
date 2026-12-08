@@ -89,6 +89,8 @@ def test_campaign_state_endpoint_returns_campaign_and_caravan(
     caravan_service.add_resource(food, Decimal("40.00"))
     caravan_service.add_resource(water, Decimal("20.00"))
 
+    api_client.force_authenticate(user=campaign.user)
+
     url = reverse(
         "campaign-state",
         kwargs={"pk": campaign.pk},
@@ -129,6 +131,8 @@ def test_campaign_state_handles_missing_camp_stockpile(
     caravan,
     caravan_stockpile,
 ):
+    api_client.force_authenticate(user=campaign.user)
+
     url = reverse(
         "campaign-state",
         kwargs={"pk": campaign.pk},
