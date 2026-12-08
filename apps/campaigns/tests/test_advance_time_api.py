@@ -2,7 +2,6 @@ from decimal import Decimal
 
 import pytest
 from django.urls import reverse
-from rest_framework.test import APIClient
 
 from apps.campaigns.models import (
     Caravan,
@@ -15,10 +14,6 @@ from apps.campaigns.services import ResourceService
 
 pytestmark = pytest.mark.django_db
 
-
-@pytest.fixture
-def api_client():
-    return APIClient()
 
 @pytest.fixture
 def caravan(campaign):
