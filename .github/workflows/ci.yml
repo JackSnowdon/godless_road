@@ -12,6 +12,10 @@ jobs:
   backend-tests:
     runs-on: ubuntu-latest
 
+    env:
+      SECRET_KEY: ve5bh+vlk8=wsm-not-for-production
+      DEBUG: "True"
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
