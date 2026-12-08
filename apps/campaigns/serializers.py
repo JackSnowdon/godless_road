@@ -62,6 +62,20 @@ class ResourceAmountSerializer(serializers.Serializer):
         decimal_places=2,
         read_only=True,
     )
+    
+
+class CampaignListSerializer(serializers.Serializer):
+    id = serializers.IntegerField(read_only=True)
+    scenario_slug = serializers.CharField(read_only=True)
+    current_day = serializers.IntegerField(read_only=True)
+    current_block = serializers.IntegerField(read_only=True)
+    current_phase = serializers.SerializerMethodField()
+    status = serializers.CharField(read_only=True)
+    created_at = serializers.DateTimeField(read_only=True)
+    updated_at = serializers.DateTimeField(read_only=True)
+
+    def get_current_phase(self, campaign: Campaign) -> str:
+        return BLOCK_NAMES[campaign.current_block]
 
 
 class CampaignStateSerializer(serializers.Serializer):
